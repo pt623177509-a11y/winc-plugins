@@ -1,0 +1,33 @@
+{
+  "$schema": "https://winc.si/schema/plugin.schema.json",
+  "manifestVersion": 1,
+  "type": "code",
+  "id": "pangtao.mybatis-xml-jump",
+  "name": "MyBatis XML 跳转",
+  "description": "光标放在 this.baseMapper.xxx / mapper字段.xxx 调用上，按 Option+Cmd+G 或使用编辑器右键菜单，直接跳到对应 Mapper XML 的 <select>/<insert>/<update>/<delete>/<sql> id 所在行。",
+  "version": "0.1.0",
+  "winc": ">=0.4.0",
+  "license": "MIT",
+  "permissions": [
+    { "kind": "process", "command": "python3" },
+    { "kind": "file", "scope": "workspace" }
+  ],
+  "main": {
+    "command": "python3 ${plugin:dir}/main.py",
+    "documents": ["java"],
+    "documentPatterns": ["*Mapper.java"]
+  },
+  "contributes": {
+    "keybindings": [
+      { "key": "alt+cmd+g", "command": "main:pangtao.mybatis-xml-jump.jump" }
+    ],
+    "menus": [
+      {
+        "command": "main:pangtao.mybatis-xml-jump.jump",
+        "where": ["editor"],
+        "title": "跳转到 MyBatis XML 映射",
+        "when": { "languages": ["java"] }
+      }
+    ]
+  }
+}

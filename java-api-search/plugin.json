@@ -1,0 +1,43 @@
+{
+  "$schema": "https://winc.si/schema/plugin.schema.json",
+  "manifestVersion": 1,
+  "type": "declarative",
+  "id": "pangtao.java-api-search",
+  "name": "Java 接口路径搜索",
+  "description": "按 URL 路径搜索 Java Controller 的接口（Spring MVC 注解），选中后跳到映射注解所在的源码行。",
+  "version": "0.1.0",
+  "winc": ">=0.4.0",
+  "license": "MIT",
+  "permissions": [
+    { "kind": "process", "command": "python3" }
+  ],
+  "contributes": {
+    "pickerProviders": [
+      {
+        "id": "api",
+        "title": "搜索 Java Controller 接口路径",
+        "mode": "query",
+        "command": {
+          "command": "python3",
+          "args": [
+            "${plugin:dir}/search.py",
+            "--root", "${project:root}",
+            "--query", "${picker:query}"
+          ],
+          "shell": false
+        },
+        "accept": {
+          "command": "python3",
+          "args": ["${plugin:dir}/open.py", "${picker:value}"],
+          "shell": false
+        }
+      }
+    ],
+    "keybindings": [
+      {
+        "key": "alt+f",
+        "command": "picker:pangtao.java-api-search.api"
+      }
+    ]
+  }
+}
